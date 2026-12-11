@@ -1,0 +1,685 @@
+
+/* =================================
+   SPACE EXPLORER
+   HOME + MY PROJECTS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --purple: #9d65ff;
+    --blue: #42caff;
+    --dark: #030511;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =================================
+   ANIMATED STAR BACKGROUND
+================================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 90px 100px, white, transparent),
+        radial-gradient(2px 2px at 150px 180px, #a87aff, transparent),
+        radial-gradient(1px 1px at 220px 50px, white, transparent),
+        radial-gradient(2px 2px at 300px 250px, #70cfff, transparent);
+
+    background-size: 350px 300px;
+
+    animation: starsMove 80s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 350px 600px;
+    }
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    height: 90px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 8%;
+
+    position: absolute;
+    top: 0;
+    width: 100%;
+
+    z-index: 100;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(3,5,17,0.55);
+
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #c0c2d2;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.navbar nav a:hover {
+    color: var(--blue);
+}
+
+.nav-button {
+    padding: 13px 22px;
+
+    border: 1px solid var(--blue);
+    border-radius: 4px;
+
+    text-decoration: none;
+    color: var(--blue);
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: var(--blue);
+    color: #030511;
+    box-shadow: 0 0 25px #42caff66;
+}
+
+/* =================================
+   HOME SCREEN
+================================= */
+
+.hero {
+    min-height: 850px;
+
+    padding: 150px 8% 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+
+    background:
+        radial-gradient(ellipse at 80% 45%, #32206b55, transparent 40%),
+        radial-gradient(ellipse at 10% 80%, #102e6255, transparent 40%);
+}
+
+.hero-content {
+    max-width: 600px;
+    z-index: 2;
+}
+
+.eyebrow,
+.section-label {
+    color: var(--blue);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.live-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    background: #53ffae;
+    border-radius: 50%;
+
+    margin-right: 9px;
+
+    box-shadow: 0 0 12px #53ffae;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(48px, 6.5vw, 88px);
+
+    line-height: 1.17;
+    margin: 25px 0;
+
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.hero h1 span,
+.section-heading h2 span {
+    background: linear-gradient(90deg, #42caff, #a16aff);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content > p {
+    color: #a9afc7;
+
+    line-height: 1.9;
+    max-width: 480px;
+
+    font-size: 15px;
+}
+
+/* HOME BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 16px 25px;
+
+    text-decoration: none;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.primary-button {
+    background: linear-gradient(100deg, #42caff, #8d62ff);
+    color: #050817;
+}
+
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px #7755ff66;
+}
+
+.primary-button span {
+    margin-left: 12px;
+}
+
+.secondary-button {
+    border: 1px solid #444965;
+    color: white;
+}
+
+.secondary-button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+/* HOME STATISTICS */
+
+.hero-stats {
+    display: flex;
+    gap: 65px;
+
+    margin-top: 65px;
+}
+
+.hero-stats h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 29px;
+    color: white;
+}
+
+.hero-stats p {
+    color: #7c849e;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-top: 7px;
+}
+
+/* =================================
+   HOME PLANET IMAGE
+================================= */
+
+.hero-visual {
+    width: 48%;
+    max-width: 550px;
+
+    aspect-ratio: 1;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-planet {
+    width: 80%;
+    height: 80%;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    position: relative;
+    z-index: 2;
+
+    box-shadow:
+        0 0 60px #3d76ff55,
+        0 0 120px #8255ff44;
+
+    animation: planetFloat 6s ease-in-out infinite;
+}
+
+@keyframes planetFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* PLANET ORBITS */
+
+.orbit {
+    position: absolute;
+
+    border: 1px solid #8c78ff55;
+    border-radius: 50%;
+
+    transform: rotate(-25deg);
+}
+
+.orbit-one {
+    width: 110%;
+    height: 40%;
+}
+
+.orbit-two {
+    width: 120%;
+    height: 65%;
+
+    transform: rotate(55deg);
+}
+
+/* FLOATING PLANET CARD */
+
+.floating-card {
+    position: absolute;
+
+    bottom: 7%;
+    left: -8%;
+
+    z-index: 3;
+
+    display: flex;
+    gap: 13px;
+    align-items: center;
+
+    padding: 16px 22px;
+
+    border: 1px solid #ffffff22;
+    border-radius: 8px;
+
+    background: #11152be8;
+
+    backdrop-filter: blur(15px);
+}
+
+.floating-card > span {
+    font-size: 30px;
+}
+
+.floating-card h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+}
+
+.floating-card p {
+    font-size: 10px;
+    color: #929bb6;
+
+    margin-top: 5px;
+}
+
+/* SCROLL INDICATOR */
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 30px;
+    left: 8%;
+
+    color: #737c98;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   MY PROJECTS SECTION
+================================= */
+
+.projects-section {
+    padding: 120px 8%;
+
+    background:
+        radial-gradient(ellipse at 50% 50%, #17133855, transparent 65%);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(30px, 4vw, 48px);
+
+    margin: 20px 0 15px;
+}
+
+.section-heading p {
+    color: #919ab4;
+    font-size: 14px;
+}
+
+/* PROJECT CARDS */
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    max-width: 1200px;
+    margin: auto;
+}
+
+.project-card {
+    text-decoration: none;
+    color: white;
+
+    background: linear-gradient(120deg, #151a38, #0a0d20);
+
+    border: 1px solid #ffffff15;
+
+    padding: 40px;
+
+    border-radius: 10px;
+
+    transition: .35s;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: .35s;
+}
+
+.project-card:hover::before {
+    transform: scaleX(1);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #9d65ff88;
+
+    box-shadow: 0 15px 40px #00000066;
+}
+
+.project-card > span {
+    font-family: 'Orbitron', sans-serif;
+
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.project-card h3 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 17px;
+
+    margin: 22px 0 12px;
+}
+
+.project-card p {
+    color: #9ba3bb;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    margin-bottom: 25px;
+}
+
+.project-card b {
+    font-size: 10px;
+
+    color: var(--blue);
+
+    letter-spacing: 2px;
+
+    transition: .3s;
+}
+
+.project-card:hover b {
+    letter-spacing: 3px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+
+    padding: 55px 20px;
+
+    border-top: 1px solid #ffffff15;
+
+    background: #080a19;
+}
+
+footer > p {
+    color: #929ab1;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-top: 20px;
+}
+
+footer .copyright {
+    color: #606982;
+
+    font-size: 9px;
+
+    margin-top: 30px;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+        gap: 20px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+
+        padding-top: 150px;
+    }
+
+    .hero-content > p {
+        margin: auto;
+    }
+
+    .hero-buttons,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 75%;
+        margin-top: 60px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 75px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        min-height: auto;
+
+        padding: 140px 6% 80px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-stats {
+        gap: 35px;
+    }
+
+    .hero-visual {
+        width: 90%;
+    }
+
+    .floating-card {
+        left: -5%;
+        padding: 12px;
+    }
+
+    .projects-section {
+        padding: 80px 6%;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .project-card {
+        padding: 30px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    footer {
+        padding: 45px 15px;
+    }
+
+}
